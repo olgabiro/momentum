@@ -35,3 +35,6 @@ out/
 
 ### VS Code ###
 .vscode/
+
+# local Obsidian vault for testing
+vault/
