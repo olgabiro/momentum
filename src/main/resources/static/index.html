@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <title>Momentum · Knowledge Base</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📓</text></svg>">
+</head>
+<body>
+<div class="app">
+    <header class="topbar">
+        <div class="brand">
+            <span class="logo" aria-hidden="true">📓</span>
+            <div>
+                <h1>Momentum</h1>
+                <p class="subtitle">Ask your knowledge base</p>
+            </div>
+        </div>
+        <div class="topbar-actions">
+            <span id="status" class="status status--idle" title="Indexing status">idle</span>
+            <button id="reindex" class="btn btn--ghost" type="button" title="Re-scan the vault and rebuild the index">
+                <span aria-hidden="true">⟳</span> Re-index
+            </button>
+        </div>
+    </header>
+
+    <main class="chat" id="chat" aria-live="polite">
+        <div class="empty-state" id="emptyState">
+            <h2>What do you want to know?</h2>
+            <p>Your notes are indexed for retrieval-augmented answers. Try one of these:</p>
+            <div class="suggestions">
+                <button class="suggestion" type="button">Summarize my notes on…</button>
+                <button class="suggestion" type="button">What did I write about projects?</button>
+                <button class="suggestion" type="button">List my #tags</button>
+            </div>
+        </div>
+    </main>
+
+    <footer class="composer">
+        <form id="chatForm" autocomplete="off">
+            <div class="input-wrap">
+                <textarea id="message" name="message" rows="1" placeholder="Ask anything about your vault…"
+                          aria-label="Message" required></textarea>
+                <button id="send" class="btn btn--primary" type="submit" aria-label="Send">
+                    <span aria-hidden="true">↑</span>
+                </button>
+            </div>
+            <p class="hint" id="hint">Answers are grounded in your notes · <span id="indexInfo"></span></p>
+        </form>
+    </footer>
+</div>
+
+<template id="userTemplate">
+    <div class="message message--user"><div class="bubble"></div></div>
+</template>
+
+<template id="assistantTemplate">
+    <div class="message message--assistant">
+        <div class="avatar" aria-hidden="true">📓</div>
+        <div class="message-body">
+            <div class="bubble markdown"></div>
+            <details class="sources" hidden>
+                <summary>Sources</summary>
+                <ul class="source-list"></ul>
+            </details>
+        </div>
+    </div>
+</template>
+
+<script src="/js/app.js" defer></script>
+</body>
+</html>

@@ -1,3 +1,27 @@
 spring:
   application:
     name: momentum
+  ai:
+    ollama:
+      # Ollama server. Inside the Docker image Ollama runs on localhost.
+      base-url: ${OLLAMA_BASE_URL:http://localhost:11434}
+      chat:
+        options:
+          # Pulled automatically by the Docker entrypoint. `ollama pull llama3.2`.
+          model: ${OLLAMA_CHAT_MODEL:llama3.2}
+      embedding:
+        options:
+          # Pulled automatically by the Docker entrypoint. `ollama pull nomic-embed-text`.
+          model: ${OLLAMA_EMBED_MODEL:nomic-embed-text}
+
+# Knowledge base (Obsidian vault -> RAG)
+knowledge:
+  vault-path: ${VAULT_PATH:./vault}
+  chunk-size: 800
+  chunk-overlap: 100
+  top-k: 4
+  similarity-threshold: 0.0
+  ingest-on-startup: true
+
+server:
+  port: ${SERVER_PORT:8080}
